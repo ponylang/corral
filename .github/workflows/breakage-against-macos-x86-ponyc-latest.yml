@@ -5,6 +5,7 @@ on:
     types: [ponyc-x86_64-macos-nightly-released]
 
 permissions:
+  contents: read
   packages: read
 
 jobs:
@@ -14,10 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: install ponyc
-        run: bash .ci-scripts/macos-x86-install-pony-tools.bash nightly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .ci-scripts/install-pony-tool.py ponyc nightly x86-64-apple-darwin /tmp/ponyc
       - name: brew install dependencies
         run: brew install coreutils
-      - name: Test with most recent ponyc release
+      - name: Test with most recent ponyc nightly
         run: |
           export PATH="/tmp/ponyc/bin/:$PATH"
           make unit-tests config=debug

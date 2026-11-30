@@ -94,7 +94,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: install ponyc
-        run: bash .ci-scripts/macos-x86-install-pony-tools.bash release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .ci-scripts/install-pony-tool.py ponyc release x86-64-apple-darwin /tmp/ponyc
       - name: brew install dependencies
         run: brew install coreutils
       - name: Install cloudsmith-uploader
@@ -116,7 +119,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: install ponyc
-        run: bash .ci-scripts/macos-arm64-install-pony-tools.bash release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .ci-scripts/install-pony-tool.py ponyc release arm64-apple-darwin /tmp/ponyc
       - name: brew install dependencies
         run: brew install coreutils
       - name: Install cloudsmith-uploader
@@ -149,8 +155,7 @@ jobs:
           $applicationVersion = (Get-Content .\VERSION)
           Invoke-WebRequest https://github.com/ponylang/cloudsmith-uploader/releases/latest/download/cloudsmith-uploader-x86-64-pc-windows-msvc.zip -OutFile C:\cloudsmith-uploader.zip
           Expand-Archive -Path C:\cloudsmith-uploader.zip -DestinationPath C:\cloudsmith-uploader
-          Invoke-WebRequest https://dl.cloudsmith.io/public/ponylang/releases/raw/versions/latest/ponyc-x86-64-pc-windows-msvc.zip -OutFile C:\ponyc.zip;
-          Expand-Archive -Path C:\ponyc.zip -DestinationPath C:\ponyc;
+          python .ci-scripts/install-pony-tool.py ponyc release x86-64-pc-windows-msvc C:\ponyc
           $env:PATH = 'C:\cloudsmith-uploader\bin;C:\ponyc\bin;' + $env:PATH;
           .\make.ps1 -Command build -Version $applicationVersion;
           .\make.ps1 -Command install;
@@ -158,6 +163,7 @@ jobs:
           cloudsmith-uploader --version $applicationVersion --api-key $env:CLOUDSMITH_API_KEY --summary "Pony dependency manager tool" --description "https://github.com/ponylang/corral" ponylang/releases build\corral-x86-64-pc-windows-msvc.zip
           python .ci-scripts\release\github_release.py upload $applicationVersion build\corral-x86-64-pc-windows-msvc.zip
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
           RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -181,8 +187,7 @@ jobs:
           $applicationVersion = (Get-Content .\VERSION)
           Invoke-WebRequest https://github.com/ponylang/cloudsmith-uploader/releases/latest/download/cloudsmith-uploader-arm64-pc-windows-msvc.zip -OutFile C:\cloudsmith-uploader.zip
           Expand-Archive -Path C:\cloudsmith-uploader.zip -DestinationPath C:\cloudsmith-uploader
-          Invoke-WebRequest https://dl.cloudsmith.io/public/ponylang/releases/raw/versions/latest/ponyc-arm64-pc-windows-msvc.zip -OutFile C:\ponyc.zip;
-          Expand-Archive -Path C:\ponyc.zip -DestinationPath C:\ponyc;
+          python .ci-scripts/install-pony-tool.py ponyc release arm64-pc-windows-msvc C:\ponyc
           $env:PATH = 'C:\cloudsmith-uploader\bin;C:\ponyc\bin;' + $env:PATH;
           .\make.ps1 -Command build -Version $applicationVersion;
           .\make.ps1 -Command install;
@@ -190,6 +195,7 @@ jobs:
           cloudsmith-uploader --version $applicationVersion --api-key $env:CLOUDSMITH_API_KEY --summary "Pony dependency manager tool" --description "https://github.com/ponylang/corral" ponylang/releases build\corral-arm64-pc-windows-msvc.zip
           python .ci-scripts\release\github_release.py upload $applicationVersion build\corral-arm64-pc-windows-msvc.zip
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           CLOUDSMITH_API_KEY: ${{ secrets.CLOUDSMITH_API_KEY }}
           RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}

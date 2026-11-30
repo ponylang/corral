@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
+  contents: read
   packages: read
 
 jobs:
@@ -57,10 +58,12 @@ jobs:
     runs-on: windows-2025-vs2026
     steps:
       - uses: actions/checkout@v6.0.2
-      - name: Test with most recent ponyc release
+      - name: Test with most recent ponyc nightly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          Invoke-WebRequest https://dl.cloudsmith.io/public/ponylang/nightlies/raw/versions/latest/ponyc-x86-64-pc-windows-msvc.zip -OutFile C:\ponyc.zip;
-          Expand-Archive -Path C:\ponyc.zip -DestinationPath C:\ponyc;
+          python .ci-scripts/install-pony-tool.py ponyc nightly x86-64-pc-windows-msvc C:\ponyc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:PATH = 'C:\ponyc\bin;' + $env:PATH;
           .\make.ps1 -Command test 2>&1
 
@@ -69,10 +72,12 @@ jobs:
     runs-on: windows-11-arm
     steps:
       - uses: actions/checkout@v6.0.2
-      - name: Test with most recent ponyc release
+      - name: Test with most recent ponyc nightly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          Invoke-WebRequest https://dl.cloudsmith.io/public/ponylang/nightlies/raw/versions/latest/ponyc-arm64-pc-windows-msvc.zip -OutFile C:\ponyc.zip;
-          Expand-Archive -Path C:\ponyc.zip -DestinationPath C:\ponyc;
+          python .ci-scripts/install-pony-tool.py ponyc nightly arm64-pc-windows-msvc C:\ponyc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:PATH = 'C:\ponyc\bin;' + $env:PATH;
           .\make.ps1 -Command test 2>&1
 
@@ -82,10 +87,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: install ponyc
-        run: bash .ci-scripts/macos-x86-install-pony-tools.bash nightly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .ci-scripts/install-pony-tool.py ponyc nightly x86-64-apple-darwin /tmp/ponyc
       - name: brew install dependencies
         run: brew install coreutils
-      - name: Test with most recent ponyc release
+      - name: Test with most recent ponyc nightly
         run: |
           export PATH="/tmp/ponyc/bin/:$PATH"
           make test
@@ -96,10 +104,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6.0.2
       - name: install ponyc
-        run: bash .ci-scripts/macos-arm64-install-pony-tools.bash nightly
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 .ci-scripts/install-pony-tool.py ponyc nightly arm64-apple-darwin /tmp/ponyc
       - name: brew install dependencies
         run: brew install coreutils
-      - name: Test with most recent ponyc release
+      - name: Test with most recent ponyc nightly
         run: |
           export PATH="/tmp/ponyc/bin/:$PATH"
           make test
