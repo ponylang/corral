@@ -5,28 +5,10 @@ The Pony dependency manager. It manages `corral.json` (deps, packages, info) and
 <!-- contributor-only -->
 ## Contributing with an AI assistant
 
-This is a Pony project. The ponylang org maintains a set of LLM coding skills. Get set up with them before contributing:
-
-- **Not set up yet?** Install them once:
-
-  ```bash
-  git clone https://github.com/ponylang/llm-skills.git
-  cd llm-skills
-  python install.py
-  ```
-
-- **Already set up?** Make sure you're on the latest. If you installed with the script above, `git pull` in the directory where you cloned `llm-skills` and the symlinked skills update automatically — if you set them up another way, refresh them however that setup expects.
-
-See the [llm-skills README](https://github.com/ponylang/llm-skills) for details and other harnesses.
-
-When you start working on this project, load the `pony-skills` skill — it tells your assistant which Pony skill to use for each task.
+Load the `pony-skills` skill when you start work on this project (see [ponylang/llm-skills](https://github.com/ponylang/llm-skills) to install or update it). Use the Pony skills it identifies for your task.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md).
 <!-- /contributor-only -->
-
-## Prose model
-
-If you are running on an Anthropic model, use `claude-opus-4-6` for writing comments, documentation, and other prose. Prose quality from Anthropic models dropped starting with Opus 4.7 and has gotten worse with each subsequent release.
 
 ## Linting
 
@@ -34,7 +16,7 @@ Run `make lint` before considering any work done. Fix all issues it reports. `ma
 
 ## Building and testing
 
-```
+```bash
 make                      # build the corral binary
 make test                 # build + run unit and integration tests
 make unit-tests           # unit tests only
@@ -54,7 +36,6 @@ Corral builds with `ponyc` directly and has no corral dependencies — it bootst
 
 - Register new tests in `corral/test/_test.pony`, or they won't run.
 - Name integration tests `integration/…` — the Makefile selects them with `--only`/`--exclude=integration`.
-- `\nodoc\` on test classes.
 
 ## Conventions
 
