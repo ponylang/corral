@@ -79,18 +79,18 @@ class \nodoc\ TestRunBinaryNotFound is UnitTest
           "--bundle_dir"
           Data(h, "empty-deps")?.path
           "--"
-          "grmpf_i_do_not_exist_anywhere"
-            + "_and_i_am_not_absolute"
+          "grmpf_i_do_not_exist_anywhere" +
+            "_and_i_am_not_absolute"
         ]
       end,
       {(h: TestHelper, ar: ActionResult) =>
         h.assert_eq[I32](1, ar.exit_code())
         h.assert_true(
           ar.stdout.lower().contains(
-            "unable to find binary "
-              + "\"grmpf_i_do_not_exist"
-              + "_anywhere_and_i_am_not"
-              + "_absolute\""))
+            "unable to find binary " +
+              "\"grmpf_i_do_not_exist" +
+              "_anywhere_and_i_am_not" +
+              "_absolute\""))
         h.complete(ar.exit_code() == 1)
       })
 
@@ -119,8 +119,8 @@ class \nodoc\ TestRunBinaryNotFoundAbsolute
         h.assert_ne[I32](0, ar.exit_code())
         h.assert_true(
           ar.stdout.lower().contains(
-            path + " does not exist or "
-              + "is a directory"))
+            path + " does not exist or " +
+              "is a directory"))
         h.complete(ar.exit_code() != 0)
       })
 
@@ -164,8 +164,8 @@ class \nodoc\ TestRunBinaryInParentFolder
         RelativePathToPonyc(h)?
       else
         h.log(
-          "Unable to determine relative "
-            + "path to ponyc, skipping.")
+          "Unable to determine relative " +
+            "path to ponyc, skipping.")
         return
       end
     h.log(ponyc_path)

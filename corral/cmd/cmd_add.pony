@@ -24,8 +24,8 @@ class CmdAdd is CmdType
     result_receiver: CmdResultReceiver)
   =>
     ctx.uout(Info) and ctx.uout.log(
-      "add: adding: " + locator + " "
-        + version + " " + revision)
+      "add: adding: " + locator + " " +
+        version + " " + revision)
 
     match \exhaustive\ project.load_bundle()
     | let bundle: Bundle =>
@@ -35,15 +35,15 @@ class CmdAdd is CmdType
         if not ctx.nothing then
           bundle.save()?
           ctx.uout(Info) and ctx.uout.log(
-            "add: added dep: "
-              + dep.data.json().string() + " "
-              + dep.lock.json().string())
+            "add: added dep: " +
+              dep.data.json().string() + " " +
+              dep.lock.json().string())
           // TODO: maybe just fetch this one new dep
         else
           ctx.uout(Info) and ctx.uout.log(
-            "add: would have added dep: "
-              + dep.data.json().string() + " "
-              + dep.lock.json().string())
+            "add: would have added dep: " +
+              dep.data.json().string() + " " +
+              dep.lock.json().string())
         end
       else
         ctx.uout(Warn) and ctx.uout.log(

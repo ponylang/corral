@@ -30,9 +30,9 @@ primitive BundleDir
     var dir' = dir
     while dir'.size() > 0 do
       log(Info) and log.log(
-        "Looking for "
-          + Files.bundle_filename()
-          + " in: '" + dir' + "'")
+        "Looking for " +
+          Files.bundle_filename() +
+          " in: '" + dir' + "'")
       try
         let dir_path = FilePath(auth, dir')
         let bundle_file =
@@ -44,9 +44,9 @@ primitive BundleDir
       dir' = Path.split(dir')._1
     end
     log(Info) and log.log(
-      Files.bundle_filename()
-        + " not found, looked last in: '"
-        + dir' + "'")
+      Files.bundle_filename() +
+        " not found, looked last in: '" +
+        dir' + "'")
     None
 
   fun resolve(
@@ -59,8 +59,8 @@ primitive BundleDir
     Check a specific directory for a bundle file.
     """
     log(Info) and log.log(
-      "Checking for " + Files.bundle_filename()
-        + " in: '" + dir + "'")
+      "Checking for " + Files.bundle_filename() +
+        " in: '" + dir + "'")
     try
       let dir_path = FilePath(auth, dir)
       let bundle_file =
@@ -161,7 +161,7 @@ class val Project
         end
       else
         log(Error) and log.log(
-          "Project: error finding/loading bundle"
-            + " for dep: " + dep.name())
+          "Project: error finding/loading bundle" +
+            " for dep: " + dep.name())
       end
     end

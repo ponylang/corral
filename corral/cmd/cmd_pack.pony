@@ -36,8 +36,8 @@ class CmdPack is CmdType
         end
 
         let car_name: String =
-          bundle.info.name + "-"
-            + bundle.info.version + ".car"
+          bundle.info.name + "-" +
+            bundle.info.version + ".car"
         let car_path = Path.join(_output, car_name)
         let car_file_path =
           FilePath(project.auth, car_path)

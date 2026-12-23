@@ -65,16 +65,16 @@ class val Locator is
     bundle_path.compare(that.bundle_path)
 
   fun hash(): USize =>
-    repo_path.hash()
-      xor vcs_suffix.hash()
-      xor bundle_path.hash()
+    repo_path.hash() xor
+      vcs_suffix.hash() xor
+      bundle_path.hash()
 
   fun is_vcs(): Bool => vcs_suffix != ""
 
   fun is_local(): Bool =>
-    (repo_path == "")
-      or repo_path.at(".")
-      or repo_path.at("/")
+    (repo_path == "") or
+      repo_path.at(".") or
+      repo_path.at("/")
 
   fun is_remote_vcs(): Bool =>
     is_vcs() and not is_local()

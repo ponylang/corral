@@ -28,8 +28,8 @@ class CmdRemove is CmdType
         bundle.remove_dep(locator)?
       else
         ctx.uout(Error) and ctx.uout.log(
-          "remove: dep not found in: "
-            + bundle.name())
+          "remove: dep not found in: " +
+            bundle.name())
         ctx.env.exitcode(1)
         return
       end
@@ -40,13 +40,13 @@ class CmdRemove is CmdType
             "remove: removed: " + locator)
         else
           ctx.uout(Info) and ctx.uout.log(
-            "remove: would have removed: "
-              + locator)
+            "remove: would have removed: " +
+              locator)
         end
       else
         ctx.uout(Error) and ctx.uout.log(
-          "remove: could not update: "
-            + bundle.name())
+          "remove: could not update: " +
+            bundle.name())
         ctx.env.exitcode(1)
       end
     | let err: String =>

@@ -5,7 +5,7 @@ use "../bundle"
 use "../util"
 use "../vcs"
 
-actor _TestCmdUpdate is TestList
+actor \nodoc\ _TestCmdUpdate is TestList
   new make() =>
     None
 

@@ -48,10 +48,10 @@ primitive PostFetchScript
                   "running scripts is disabled")
                 then
                   ctx.uout(Fine) and ctx.uout.log(
-                    "Succeeded: '"
-                      + post_fetch_or_update
-                      + "' in '"
-                      + repo.workspace.path + "'")
+                    "Succeeded: '" +
+                      post_fetch_or_update +
+                      "' in '" +
+                      repo.workspace.path + "'")
                   ctx.uout(Fine) and ctx.uout.log(
                     result.stdout)
                   return
@@ -60,10 +60,10 @@ primitive PostFetchScript
                 None
               end
               ctx.uout(Error) and ctx.uout.log(
-                "Failed: '"
-                  + post_fetch_or_update
-                  + "' in '"
-                  + repo.workspace.path + "'")
+                "Failed: '" +
+                  post_fetch_or_update +
+                  "' in '" +
+                  repo.workspace.path + "'")
               ctx.uout(Error) and ctx.uout.log(
                 result.stderr)
               ctx.env.exitcode(1)

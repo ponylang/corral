@@ -162,8 +162,8 @@ class JSONDoc
 
     // We have fractional part and/or exponent, make a float
     var f =
-      (int.f64() + (frac.f64() / F64(10).pow(frac_digits.f64())))
-        * (F64(10).pow(exp.f64()))
+      (int.f64() + (frac.f64() / F64(10).pow(frac_digits.f64()))) *
+        (F64(10).pow(exp.f64()))
 
     if minus then -f else f end
 

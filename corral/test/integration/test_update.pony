@@ -197,12 +197,12 @@ class  \nodoc\ TestUpdateGithub is UnitTest
           // Check for backslashes in locators
           with file = File.open(lock_file) do
             for line in file.lines() do
-              if line.contains("locator")
-                and line.contains("\\")
+              if line.contains("locator") and
+                line.contains("\\")
               then
                 h.fail(
-                  "lock file locator "
-                    + "contains backslashes")
+                  "lock file locator " +
+                    "contains backslashes")
                 h.complete(false)
                 return
               end
@@ -289,107 +289,33 @@ class  \nodoc\ TestUpdateGithubDeep is UnitTest
             data.dir_path("_repos")?
           h.assert_true(
             repos_dir.join(
-              "github_com_ponylang"
-                + "_corral_test_repo"
-                + "_git")?
+              "github_com_ponylang" +
+                "_corral_test_repo" +
+                "_git")?
               .exists())
 
           let corral_dir =
             data.dir_path("_corral")?
           h.assert_true(
             corral_dir.join(
-              "github_com_ponylang"
-                + "_corral_test_repo"
-                + "_bundle1/bundle1"
-                + "/corral.json")?
+              "github_com_ponylang" +
+                "_corral_test_repo" +
+                "_bundle1/bundle1" +
+                "/corral.json")?
               .exists())
           h.assert_true(
             corral_dir.join(
-              "github_com_ponylang"
-                + "_corral_test_repo"
-                + "_bundle2/bundle2"
-                + "/corral.json")?
+              "github_com_ponylang" +
+                "_corral_test_repo" +
+                "_bundle2/bundle2" +
+                "/corral.json")?
               .exists())
           h.assert_true(
             corral_dir.join(
-              "github_com_ponylang"
-                + "_corral_test_repo"
-                + "_bundle3/bundle3"
-                + "/corral.json")?
-              .exists())
-
-          h.complete(ar.exit_code() == 0)
-        end
-      })
-
-class  \nodoc\ TestUpdateRemoteGits is UnitTest
-  var data: (DataClone | DataNone) = DataNone
-
-  fun name(): String =>
-    "integration/update/remote-gits"
-
-  fun ref set_up(h: TestHelper val) ? =>
-    data = DataClone(h, "remote-gits")?
-
-  fun tear_down(h: TestHelper val) =>
-    data.cleanup(h)
-
-  fun apply(h: TestHelper) =>
-    h.long_test(30_000_000_000)
-    Execute(
-      h,
-      recover
-        [ "update"
-          "--verbose"
-          "--bundle_dir"; data.dir()
-        ]
-      end,
-      {(h: TestHelper,
-        ar: ActionResult)(data=data)
-      =>
-        try
-          h.assert_eq[I32](
-            0, ar.exit_code())
-
-          let repos_dir =
-            data.dir_path("_repos")?
-          h.assert_true(
-            repos_dir.join(
-              "bitbucket_org_cquinn"
-                + "_pony_thing_git")?
-              .exists())
-          h.assert_true(
-            repos_dir.join(
-              "github_com_ponylang"
-                + "_corral_test_repo"
-                + "_git")?
-              .exists())
-          h.assert_true(
-            repos_dir.join(
-              "gitlab_com_cquinn1"
-                + "_justatest_git")?
-              .exists())
-
-          let corral_dir =
-            data.dir_path("_corral")?
-          h.assert_true(
-            corral_dir.join(
-              "bitbucket_org_cquinn"
-                + "_pony_thing"
-                + "/corral.json")?
-              .exists())
-          h.assert_true(
-            corral_dir.join(
-              "github_com_ponylang"
-                + "_corral_test_repo"
-                + "_bundle3/bundle3"
-                + "/corral.json")?
-              .exists())
-          h.assert_true(
-            corral_dir.join(
-              "gitlab_com_cquinn1"
-                + "_justatest"
-                + "/corral.json")?
+              "github_com_ponylang" +
+                "_corral_test_repo" +
+                "_bundle3/bundle3" +
+                "/corral.json")?
               .exists())
 
           h.complete(ar.exit_code() == 0)

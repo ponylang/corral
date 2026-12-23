@@ -33,7 +33,7 @@ class Artifact is
 
   fun string(): String =>
     (recover String() end)
-      .> append(name + " @ "
-        + version.string() + " -> ["
-        + ",".join(depends_on.values())
-        + "]")
+      .> append(name + " @ " +
+        version.string() + " -> [" +
+        ",".join(depends_on.values()) +
+        "]")

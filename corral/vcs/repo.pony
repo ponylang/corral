@@ -19,7 +19,7 @@ class val Repo
     workspace = workspace'
 
   fun string(): String =>
-    "[" + remote + "," + local.path
-      + "," + workspace.path + "]"
+    "[" + remote + "," + local.path +
+      "," + workspace.path + "]"
 
   fun is_remote(): Bool => remote != ""

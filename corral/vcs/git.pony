@@ -67,13 +67,13 @@ class val GitSyncRepo is RepoOperation
         end
       if not exists then
         git.env.err.print(
-          "git cloning " + repo.remote
-            + " into " + repo.local.path)
+          "git cloning " + repo.remote +
+            " into " + repo.local.path)
         _clone(repo)
       else
         git.env.err.print(
-          "git fetching " + repo.remote
-            + " into " + repo.local.path)
+          "git fetching " + repo.remote +
+            " into " + repo.local.path)
         _fetch(repo)
       end
     else
@@ -210,8 +210,8 @@ class val GitCheckoutRepo is RepoOperation
 
   fun val apply(repo: Repo) =>
     git.env.err.print(
-      "git checking out @" + rev
-        + " into " + repo.workspace.path)
+      "git checking out @" + rev +
+        " into " + repo.workspace.path)
     _reset_to_revision(repo)
 
   fun val _reset_to_revision(repo: Repo) =>
@@ -242,8 +242,8 @@ class val GitCheckoutRepo is RepoOperation
         result_receiver.report_error(
           repo,
           ActionResult.fail(
-            "Unable to create directory '"
-              + repo.workspace.path + "'"))
+            "Unable to create directory '" +
+              repo.workspace.path + "'"))
         // exit without advancing to the next operation
         return
       end
