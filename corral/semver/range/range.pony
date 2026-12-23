@@ -35,13 +35,13 @@ class Range is (Equatable[Range] & Stringable)
     from = from'
     to = to'
     from_inc =
-      ((from' is None)
-        or from_equals_to
-        or from_inc')
+      ((from' is None) or
+        from_equals_to or
+        from_inc')
     to_inc =
-      ((to' is None)
-        or from_equals_to
-        or to_inc')
+      ((to' is None) or
+        from_equals_to or
+        to_inc')
 
   fun contains(v: Version): Bool =>
     match from
@@ -116,8 +116,8 @@ class Range is (Equatable[Range] & Stringable)
     (None, true)
 
   fun overlaps(that: Range): Bool =>
-    _from_less_than_to(this, that)
-      and _from_less_than_to(that, this)
+    _from_less_than_to(this, that) and
+      _from_less_than_to(that, this)
 
   fun _from_less_than_to(
     vr1: Range box,
@@ -130,8 +130,8 @@ class Range is (Equatable[Range] & Stringable)
     =>
       match f.compare(t)
       | Equal if
-        ((not vr1.from_inc)
-          or (not vr2.to_inc))
+        ((not vr1.from_inc) or
+          (not vr2.to_inc))
       =>
         return false
       | Greater => return false

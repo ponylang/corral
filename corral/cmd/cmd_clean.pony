@@ -29,20 +29,20 @@ class CmdClean is CmdType
     result_receiver: CmdResultReceiver)
   =>
     ctx.uout(Info) and ctx.uout.log(
-      "clean: corral:" + clean_corral.string()
-        + " repos:" + clean_repos.string())
+      "clean: corral:" + clean_corral.string() +
+        " repos:" + clean_repos.string())
 
     if clean_repos then
       let repos_dir = ctx.repo_cache
       if not ctx.nothing then
         ctx.uout(Info) and ctx.uout.log(
-          "clean: removing repos under: "
-            + repos_dir.path)
+          "clean: removing repos under: " +
+            repos_dir.path)
         repos_dir.remove()
       else
         ctx.uout(Info) and ctx.uout.log(
-          "clean: would have removed repos under: "
-            + repos_dir.path)
+          "clean: would have removed repos under: " +
+            repos_dir.path)
       end
     end
 
@@ -54,13 +54,13 @@ class CmdClean is CmdType
             project.corral_dirpath()?
           if not ctx.nothing then
             ctx.uout(Info) and ctx.uout.log(
-              "clean: removing corral: "
-                + corral_dir.path)
+              "clean: removing corral: " +
+                corral_dir.path)
             corral_dir.remove()
           else
             ctx.uout(Info) and ctx.uout.log(
-              "clean: would have removed corral: "
-                + corral_dir.path)
+              "clean: would have removed corral: " +
+                corral_dir.path)
           end
         end
       | let err: String =>

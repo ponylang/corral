@@ -34,9 +34,9 @@ primitive JSON
       (let err_line, let err_message) =
         json.parse_report()
       log(Error) and log.log(
-        "JSON error at: " + file.path.path
-          + ":" + err_line.string()
-          + " : " + err_message)
+        "JSON error at: " + file.path.path +
+          ":" + err_line.string() +
+          " : " + err_message)
       JSONError
     end
 

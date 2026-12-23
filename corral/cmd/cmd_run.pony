@@ -75,10 +75,10 @@ class CmdRun is CmdType
         Program(ctx.env, binary)?
       else
         ctx.uout(Error) and ctx.uout.log(
-          "run: unable to find binary \""
-            + binary
-            + "\" either in current directory"
-            + " or on $PATH.")
+          "run: unable to find binary \"" +
+            binary +
+            "\" either in current directory" +
+            " or on $PATH.")
         ctx.env.exitcode(1)
         return
       end

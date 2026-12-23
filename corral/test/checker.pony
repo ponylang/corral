@@ -153,12 +153,12 @@ primitive RelativePathToPonyc
         while cwd.size() > prefix.size() do
           cwd = Path.dir(cwd)
           ponyc_rel_path =
-            ponyc_rel_path + ".."
-              + Path.sep()
+            ponyc_rel_path + ".." +
+              Path.sep()
         end
         ponyc_rel_path =
-          ponyc_rel_path
-            + ponyc_path.path.substring(
+          ponyc_rel_path +
+            ponyc_path.path.substring(
                 prefix.size().isize())
         return (consume ponyc_rel_path)
       end

@@ -49,19 +49,19 @@ primitive Executor
 
     // Bail if the command requires bundle files but
     // none were found
-    if command.requires_bundle()
-      and (bundle_dir_maybe is None)
+    if command.requires_bundle() and
+      (bundle_dir_maybe is None)
     then
       if bundle_dir_arg == "" then
         uout(Error) and uout.log(
-          "Error: required bundle files not "
-            + "found in or above current "
-            + "directory: " + bundle_dir_str)
+          "Error: required bundle files not " +
+            "found in or above current " +
+            "directory: " + bundle_dir_str)
       else
         uout(Error) and uout.log(
-          "Error: required bundle files not "
-            + "found in given directory: "
-            + bundle_dir_str)
+          "Error: required bundle files not " +
+            "found in given directory: " +
+            bundle_dir_str)
       end
       env.exitcode(1)
       return
@@ -74,14 +74,14 @@ primitive Executor
       if not (bundle_dir_maybe is None) then
         if bundle_dir_arg == "" then
           uout(Error) and uout.log(
-            "Error: unexpected bundle files "
-              + "found in or above current "
-              + "directory: " + bundle_dir_str)
+            "Error: unexpected bundle files " +
+              "found in or above current " +
+              "directory: " + bundle_dir_str)
         else
           uout(Error) and uout.log(
-            "Error: unexpected bundle files "
-              + "found in given directory: "
-              + bundle_dir_str)
+            "Error: unexpected bundle files " +
+              "found in given directory: " +
+              bundle_dir_str)
         end
         env.exitcode(1)
         return
@@ -93,9 +93,9 @@ primitive Executor
           end
         else
           uout(Error) and uout.log(
-            "Error: could not access directory"
-              + " for new bundle: "
-              + bundle_dir_str)
+            "Error: could not access directory" +
+              " for new bundle: " +
+              bundle_dir_str)
           env.exitcode(1)
           return
         end
@@ -119,8 +119,8 @@ primitive Executor
         bundle_dir.join("_repos")?
       else
         log(Error) and log.log(
-          "Internal error: could not access "
-            + "required directories")
+          "Internal error: could not access " +
+            "required directories")
         env.exitcode(2)
         return
       end

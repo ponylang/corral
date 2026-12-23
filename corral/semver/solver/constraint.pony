@@ -17,5 +17,5 @@ class Constraint is Stringable
   fun string(): String =>
     (recover String() end)
       .> append(
-        artifact_name + " ["
-          + range.string() + "]")
+        artifact_name + " [" +
+          range.string() + "]")

@@ -27,9 +27,9 @@ primitive ParseVersion
         end
       if (maj_min_pat.size() != 3) then
         v.errors.push(
-          "expected head of version string "
-            + "to be of the form "
-            + "'major.minor.patch'")
+          "expected head of version string " +
+            "to be of the form " +
+            "'major.minor.patch'")
         return v
       end
 
@@ -39,8 +39,8 @@ primitive ParseVersion
             m, Consts.nums())))
         then
           v.errors.push(
-            "expected major, minor and "
-              + "patch to be numeric")
+            "expected major, minor and " +
+              "patch to be numeric")
           return v
         end
       end
@@ -62,8 +62,8 @@ primitive ParseVersion
               (p.compare_sub("0", 1) is Equal))
             then
               v.errors.push(
-                "numeric pre-release fields "
-                  + "cannot have leading zeros")
+                "numeric pre-release fields " +
+                  "cannot have leading zeros")
             else
               v.pr_fields.push(p.u64()?)
             end

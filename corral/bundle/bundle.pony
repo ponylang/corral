@@ -39,21 +39,21 @@ class Bundle
     log = log'
 
     log(Fine) and log.log(
-      "Loading bundle: "
-        + dir.join(Files.bundle_filename())?.path)
+      "Loading bundle: " +
+        dir.join(Files.bundle_filename())?.path)
     let data =
       match \exhaustive\ JSON.load_object(
         dir.join(Files.bundle_filename())?, log)
       | let jo: JSONObject => BundleData(jo)
       | let fe: FileErrNo =>
         log(Fine) and log.log(
-          "Bundle file not present for: "
-            + Path.base(dir.path))
+          "Bundle file not present for: " +
+            Path.base(dir.path))
         error
       | let je: JSONError =>
         log(Error) and log.log(
-          "Bundle file unparseable for: "
-            + Path.base(dir.path))
+          "Bundle file unparseable for: " +
+            Path.base(dir.path))
         error
       end
     info = data.info
@@ -68,19 +68,19 @@ class Bundle
         | let jo: JSONObject => LocksData(jo)
         | let fe: FileErrNo =>
           log(Fine) and log.log(
-            "Lock file not present for: "
-              + Path.base(dir.path))
+            "Lock file not present for: " +
+              Path.base(dir.path))
           error
         | let je: JSONError =>
           log(Error) and log.log(
-            "Lock file unparseable for: "
-              + Path.base(dir.path))
+            "Lock file unparseable for: " +
+              Path.base(dir.path))
           error
         end
       for l in locks_data.locks.values() do
         log(Fine) and log.log(
-          "Loaded " + name() + " lock: "
-            + l.locator + " : " + l.revision)
+          "Loaded " + name() + " lock: " +
+            l.locator + " : " + l.revision)
         lm(l.locator) = l
       end
     end
@@ -127,8 +127,8 @@ class Bundle
 
   fun ref remove_dep(locator: String) ? =>
     log(Fine) and log.log(
-      "Removing " + locator + " from "
-        + "|".join(deps.keys()))
+      "Removing " + locator + " from " +
+        "|".join(deps.keys()))
     deps.remove(locator)?
     modified = true
 

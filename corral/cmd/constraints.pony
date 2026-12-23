@@ -37,25 +37,25 @@ primitive Constraints
     // ponylang/corral/issues/63
 
     try
-      if (result.solution.size() == 0)
-        or result.is_err()
+      if (result.solution.size() == 0) or
+        result.is_err()
       then
         log(Warn) and log.log(
-          "no solution for " + version
-            + ": " + result.err)
+          "no solution for " + version +
+            ": " + result.err)
         ""
       elseif result.solution.size() == 1 then
         let rev: String =
           result.solution(0)?.version.string()
         log(Fine) and log.log(
-          "single solution for " + version
-            + ": " + rev)
+          "single solution for " + version +
+            ": " + rev)
         rev
       else
         log(Fine) and log.log(
-          "multiple solutions for " + version
-            + ": "
-            + result.solution.size().string())
+          "multiple solutions for " + version +
+            ": " +
+            result.solution.size().string())
         let max_heap =
           MaxHeap[ss.Artifact box](
             result.solution.size())

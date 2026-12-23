@@ -9,8 +9,8 @@ primitive Consts
   """
   fun alphas(): Set[U8] =>
     Set[U8] .> union(
-      ("ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        + "abcdefghijklmnopqrstuvwxyz-")
+      ("ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+        "abcdefghijklmnopqrstuvwxyz-")
         .values())
 
   fun nums(): Set[U8] =>

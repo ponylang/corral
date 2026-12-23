@@ -64,8 +64,8 @@ actor _Updater is RepoOperationResultReceiver
     _vcs_builder = vcs_builder
     _results_receiver = results_receiver
     ctx.log(Info) and ctx.log.log(
-      "Updating direct deps of project bundle: "
-        + base_bundle.name())
+      "Updating direct deps of project bundle: " +
+        base_bundle.name())
     load_bundle_deps(base_bundle)
 
   fun ref load_bundle_deps(bundle: Bundle) =>
@@ -73,22 +73,22 @@ actor _Updater is RepoOperationResultReceiver
       if not ctx.nothing then
         if not deps_seen.contains(dep.locator) then
           ctx.uout(Info) and ctx.uout.log(
-            "update: will load dep: "
-              + dep.name() + " @ "
-              + dep.version())
+            "update: will load dep: " +
+              dep.name() + " @ " +
+              dep.version())
           deps_seen(dep.locator) = dep
           deps_to_load(dep.locator) = dep
         else
           ctx.uout(Info) and ctx.uout.log(
-            "update: skipping seen dep: "
-              + dep.name() + " @ "
-              + dep.version())
+            "update: skipping seen dep: " +
+              dep.name() + " @ " +
+              dep.version())
         end
       else
         ctx.uout(Info) and ctx.uout.log(
-          "update: would have loaded dep: "
-            + dep.name() + " @ "
-            + dep.version())
+          "update: would have loaded dep: " +
+            dep.name() + " @ " +
+            dep.version())
       end
     end
     load_queued_deps()
@@ -174,25 +174,25 @@ actor _Updater is RepoOperationResultReceiver
         project.dep_bundle_root(locator)?
       else
         ctx.log(Error) and ctx.log.log(
-          "Unexpected error making path for: "
-            + locator.string())
+          "Unexpected error making path for: " +
+            locator.string())
         return
       end
 
     try
       ctx.log(Fine) and ctx.log.log(
-        "Loading dep's bundle from: "
-          + bundle_dir.path)
+        "Loading dep's bundle from: " +
+          bundle_dir.path)
       let dep_bundle: Bundle ref =
         Bundle.load(bundle_dir, ctx.log)?
       ctx.log(Fine) and ctx.log.log(
-        "Loading dep's bundle is: "
-          + dep_bundle.name())
+        "Loading dep's bundle is: " +
+          dep_bundle.name())
       load_bundle_deps(dep_bundle)
     else
       ctx.uout(Warn) and ctx.uout.log(
-        "No dep bundle for: "
-          + locator.flat_name())
+        "No dep bundle for: " +
+          locator.flat_name())
     end
 
   be collect_dep_tags(
@@ -200,8 +200,8 @@ actor _Updater is RepoOperationResultReceiver
     tags: Array[String] val)
   =>
     ctx.log(Info) and ctx.log.log(
-      "Collected " + tags.size().string()
-        + " tags for dep: " + locator.path())
+      "Collected " + tags.size().string() +
+        " tags for dep: " + locator.path())
     try
       // If this remove fails, it just means another
       // path got here first.
@@ -209,8 +209,8 @@ actor _Updater is RepoOperationResultReceiver
         deps_to_load.remove(locator)?
       deps_loading.remove(locator)?
       ctx.log(Fine) and ctx.log.log(
-        "tags for " + dep.locator.string()
-          + ": " + tags.size().string())
+        "tags for " + dep.locator.string() +
+          ": " + tags.size().string())
       dep_tags(locator) = tags
     end
     try_complete()
@@ -218,8 +218,8 @@ actor _Updater is RepoOperationResultReceiver
   be try_complete() =>
     if deps_to_load.size() > 0 then
       ctx.log(Fine) and ctx.log.log(
-        "try_complete still have deps to load: "
-          + deps_to_load.size().string())
+        "try_complete still have deps to load: " +
+          deps_to_load.size().string())
       load_queued_deps()
     else
       ctx.log(Fine) and ctx.log.log(

@@ -35,8 +35,8 @@ class CmdList is CmdType
           "    rev: " + d.lock.revision)
         try
           ctx.uout(Info) and ctx.uout.log(
-            "  dep_root: "
-              + project.dep_bundle_root(
+            "  dep_root: " +
+              project.dep_bundle_root(
                   d.locator)?.path)
         end
         if iter.has_next() then

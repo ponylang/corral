@@ -35,13 +35,13 @@ class CmdInit is CmdType
             "init: created: " + bundle.name())
         else
           ctx.uout(Info) and ctx.uout.log(
-            "init: would have created: "
-              + bundle.name())
+            "init: would have created: " +
+              bundle.name())
         end
       else
         ctx.uout(Error) and ctx.uout.log(
-          "init: could not create: "
-            + bundle.name())
+          "init: could not create: " +
+            bundle.name())
         ctx.env.exitcode(1)
       end
     | let err: String =>

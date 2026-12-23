@@ -62,8 +62,8 @@ class Solver
             if (not ok) then
               return Result(
                 where err' =
-                  "no artifacts match "
-                    + constraint.string())
+                  "no artifacts match " +
+                    constraint.string())
             end
 
             _pick(
@@ -110,8 +110,8 @@ class Solver
             // Blend in the constraint that
             // kicked this backtracking off
             if (conflicting_constraint
-              .artifact_name
-              == c.constraint.artifact_name)
+              .artifact_name ==
+              c.constraint.artifact_name)
             then
               ranges.push(
                 conflicting_constraint.range)
@@ -134,8 +134,8 @@ class Solver
           else
             return Result(
               where err' =
-                "no solutions found: "
-                  + first_conflict.string())
+                "no solutions found: " +
+                  first_conflict.string())
           end
         end
       end

@@ -20,11 +20,11 @@ primitive RepoForDep
     let auth = FileAuth(ctx.env.root)
 
     ctx.log(Info) and ctx.log.log(
-      "dep is_vcs:"
-        + dep.locator.is_vcs().string()
-        + " is_local:"
-        + dep.locator.is_local().string()
-        + " locator: " + dep.locator.string())
+      "dep is_vcs:" +
+        dep.locator.is_vcs().string() +
+        " is_local:" +
+        dep.locator.is_local().string() +
+        " locator: " + dep.locator.string())
 
     let repo =
       // Local-direct (non-vcs) locator points to the
@@ -62,6 +62,6 @@ primitive RepoForDep
         end
       end
     ctx.log(Info) and ctx.log.log(
-      "Repo for dep: " + dep.name()
-        + " is " + repo.string())
+      "Repo for dep: " + dep.name() +
+        " is " + repo.string())
     repo
