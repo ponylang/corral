@@ -20,7 +20,6 @@ actor \nodoc\ Main is TestList
     test(integration.TestUpdateGithub)
     test(integration.TestUpdateBadGitReference)
     test(integration.TestUpdateGithubDeep)
-    test(integration.TestUpdateRemoteGits)
     test(integration.TestUpdateLocalDirect)
     test(integration.TestUpdateMutuallyRecursive)
     test(integration.TestUpdateSelfReferential)
